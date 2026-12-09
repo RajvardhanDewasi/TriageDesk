@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101827" data-dark="#101827" data-light="#F4F7FB" />
+    <script src="./js/theme-init.js"></script>
+    <title>Offline — TriageDesk</title>
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <main class="container offline-page">
+      <section class="card card-rail-urgent" aria-labelledby="offline-title">
+        <h1 id="offline-title">You are offline</h1>
+        <p>
+          This tool does not contact emergency services and is not medical advice. If someone is in
+          danger, call emergency services immediately.
+        </p>
+        <div class="btn-row">
+          <a class="call-banner" href="tel:112">Call 112 (or your local emergency number)</a>
+          <a class="btn btn-primary" href="/">Return to offline safety checks</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

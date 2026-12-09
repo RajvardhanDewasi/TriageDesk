@@ -1,0 +1,221 @@
+/**
+ * Single source of truth for TriageDesk visual design tokens across Dark-first,
+ * Light, Auto, Emergency, High-Contrast, and Forced-Colors modes.
+ */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Dark theme (default — lifted blue) */
+  --bg: #101827;
+  --surface: #172337;
+  --raised: #1e2e46;
+  --surface-alt: #1e2e46;
+  --text: #f1f5fb;
+  --muted: #a9b8cc;
+  --divider: #34465f;
+  --control-border: #657b99;
+  --border: #34465f;
+
+  --critical: #ff9f98;
+  --critical-tint: #4d3042;
+  --critical-on-solid: #14202f;
+
+  --urgent: #ffc571;
+  --urgent-tint: #4a3e2a;
+  --missing-bg: #4a3e2a;
+  --missing-text: #eaf0f8;
+
+  --info: #9ccbff;
+  --info-tint: #2f4c78;
+
+  --verified: #93dea9;
+  --verified-tint: #25483d;
+
+  --ai: #cbbbff;
+  --ai-tint: #43407a;
+
+  --action: #8ab4f8;
+  --teal: #8ab4f8;
+  --text-on-solid: #102421;
+  --teal-on-solid: #102421;
+
+  --focus: #b5d3ff;
+  --backdrop: color-mix(in srgb, #14202f 76%, transparent);
+  --shadow-color: color-mix(in srgb, #14202f 42%, transparent);
+
+  /* Typography & Devanagari-capable system stacks */
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari",
+    "Nirmala UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --text-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.92rem);
+  --text-base: clamp(0.98rem, 0.94rem + 0.25vw, 1.06rem);
+  --text-lg: clamp(1.1rem, 1.04rem + 0.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.15rem + 0.55vw, 1.5rem);
+  --text-2xl: clamp(1.4rem, 1.25rem + 0.75vw, 1.75rem);
+
+  --line-height-base: 1.5;
+  --line-height-indic: 1.6;
+  --font-scale: 1;
+
+  /* 4/8px spacing, radii, borders, elevation, motion */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --border-width: 2px;
+  --rail-width: 5px;
+  --shadow-sm: 0 4px 14px var(--shadow-color);
+  --shadow-md: 0 14px 38px var(--shadow-color);
+
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-pulse: 1400ms;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Light theme — soft skin-tone cream */
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --raised: #f7f9fc;
+  --surface-alt: #eef3f8;
+  --text: #172337;
+  --muted: #53647a;
+  --divider: #dbe3ed;
+  --control-border: #718096;
+  --border: #dbe3ed;
+
+  --critical: #b3261e;
+  --critical-tint: #fbdad6;
+  --critical-on-solid: #fcf2e8;
+
+  --urgent: #8f4a00;
+  --urgent-tint: #fbe3c4;
+  --missing-bg: #ffe3a3;
+  --missing-text: #2a2018;
+
+  --info: #1d5fa6;
+  --info-tint: #d9e7f8;
+
+  --verified: #1d6a39;
+  --verified-tint: #d7eedd;
+
+  --ai: #5a3e9e;
+  --ai-tint: #e6dff7;
+
+  --action: #1a73e8;
+  --teal: #1a73e8;
+  --text-on-solid: #ffffff;
+  --teal-on-solid: #ffffff;
+
+  --focus: #0b57d0;
+  --backdrop: color-mix(in srgb, #2a2018 58%, transparent);
+  --shadow-color: color-mix(in srgb, #2a2018 14%, transparent);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    color-scheme: light;
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --raised: #f7f9fc;
+    --surface-alt: #eef3f8;
+    --text: #172337;
+    --muted: #53647a;
+    --divider: #dbe3ed;
+    --control-border: #718096;
+    --border: #dbe3ed;
+
+    --critical: #b3261e;
+    --critical-tint: #fbdad6;
+    --critical-on-solid: #fcf2e8;
+
+    --urgent: #8f4a00;
+    --urgent-tint: #fbe3c4;
+    --missing-bg: #ffe3a3;
+    --missing-text: #2a2018;
+
+    --info: #1d5fa6;
+    --info-tint: #d9e7f8;
+
+    --verified: #1d6a39;
+    --verified-tint: #d7eedd;
+
+    --ai: #5a3e9e;
+    --ai-tint: #e6dff7;
+
+    --action: #1a73e8;
+    --teal: #1a73e8;
+    --text-on-solid: #ffffff;
+    --teal-on-solid: #ffffff;
+
+    --focus: #0b57d0;
+    --backdrop: color-mix(in srgb, #2a2018 58%, transparent);
+    --shadow-color: color-mix(in srgb, #2a2018 14%, transparent);
+  }
+}
+
+:root[data-emergency="true"] {
+  --font-scale: 1.2;
+  --border-width: 3px;
+  --rail-width: 7px;
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="auto"] {
+    --control-border: var(--text);
+    --border: var(--text);
+    --muted: var(--text);
+    --border-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  :root[data-theme="dark"],
+  :root[data-theme="light"],
+  :root[data-theme="auto"] {
+    --bg: Canvas;
+    --surface: Canvas;
+    --raised: Canvas;
+    --surface-alt: Canvas;
+    --text: CanvasText;
+    --muted: CanvasText;
+    --divider: CanvasText;
+    --control-border: CanvasText;
+    --border: CanvasText;
+    --critical: Highlight;
+    --critical-tint: Canvas;
+    --critical-on-solid: HighlightText;
+    --urgent: Highlight;
+    --urgent-tint: Canvas;
+    --missing-bg: Highlight;
+    --missing-text: HighlightText;
+    --info: LinkText;
+    --info-tint: Canvas;
+    --verified: LinkText;
+    --verified-tint: Canvas;
+    --ai: LinkText;
+    --ai-tint: Canvas;
+    --action: ButtonFace;
+    --teal: ButtonFace;
+    --text-on-solid: ButtonText;
+    --teal-on-solid: ButtonText;
+    --focus: Highlight;
+  }
+}

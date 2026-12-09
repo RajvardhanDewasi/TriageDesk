@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101827" data-dark="#101827" data-light="#F4F7FB" />
+    <script src="./js/theme-init.js"></script>
+    <meta
+      name="description"
+      content="TriageDesk helps organise emergency information into clear dispatch notes, safety steps, and responder handovers. Free to use, privacy-conscious, and available offline. It does not replace emergency services."
+    />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="TriageDesk — Emergency Intake &amp; Dispatch Support" />
+    <meta
+      property="og:description"
+      content="Organise emergency details into clear safety steps and responder handovers. Works offline with local safety rules."
+    />
+    <meta name="twitter:card" content="summary" />
+    <title>TriageDesk — Emergency Intake &amp; Dispatch Support</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <link rel="stylesheet" href="./styles/print.css" media="print" />
+  </head>
+  <body>
+    <svg class="hidden" aria-hidden="true">
+      <symbol
+        id="icon-cross"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M4 17a8 8 0 0 1 16 0" stroke-linecap="round" />
+        <path d="M12 5v8M8 9h8" stroke-linecap="round" />
+      </symbol>
+      <symbol
+        id="icon-phone"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"
+        />
+      </symbol>
+      <symbol
+        id="icon-alert"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+        />
+        <path d="M12 9v4M12 17h.01" stroke-linecap="round" />
+      </symbol>
+      <symbol
+        id="icon-check"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 16v-4M12 8h.01" stroke-linecap="round" />
+      </symbol>
+      <symbol
+        id="icon-spark"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="m12 3 1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9Z" />
+      </symbol>
+      <symbol
+        id="icon-clipboard"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <rect x="6" y="4" width="12" height="16" rx="2" />
+        <path d="M9 4h6v3H9zM9 11h6M9 15h4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 13l2-5h14l2 5v6h-2v-2H5v2H3v-6z" />
+        <circle cx="7.5" cy="14" r="1" />
+        <circle cx="16.5" cy="14" r="1" />
+      </symbol>
+      <symbol
+        id="icon-flame"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M12 3c2 3 6 6 6 11a6 6 0 1 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 1-5 1-7z" />
+      </symbol>
+      <symbol id="icon-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path
+          d="M7 16c0-4 2-6 5-6s5 2 5 6a5 5 0 0 1-10 0zM12 10V6m-4 2 2 2m6-2-2 2M5 13H3m18 0h-2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol
+        id="icon-heart"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z" />
+      </symbol>
+      <symbol id="icon-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path
+          d="M3 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol
+        id="icon-bandage"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-30 12 12)" />
+        <path d="M10 11h.01M14 13h.01" stroke-linecap="round" />
+      </symbol>
+      <symbol
+        id="icon-flask"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          d="M9 3h6m-4 0v5l-5 9a2 2 0 0 0 1.7 3h8.6a2 2 0 0 0 1.7-3l-5-9V3"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.5 9a2.5 2.5 0 0 1 4.5 1.5c0 1.5-2 2-2 3.5M12 17h.01" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon icon-lg"><use href="#icon-cross" /></svg>
+          </span>
+          <div>
+            <h1>TriageDesk</h1>
+            <p class="subtitle">Clear emergency steps &amp; dispatch brief</p>
+          </div>
+        </div>
+        <div class="header-controls">
+          <button
+            type="button"
+            id="theme-toggle-btn"
+            class="btn btn-secondary"
+            aria-label="Theme: Dark. Activate to switch theme."
+          >
+            Theme: Dark
+          </button>
+          <button
+            type="button"
+            id="emergency-mode-btn"
+            class="btn btn-secondary"
+            aria-pressed="false"
+            aria-label="Emergency mode: extra-large high contrast"
+          >
+            Emergency
+          </button>
+          <button
+            type="button"
+            id="reduce-motion-btn"
+            class="btn btn-secondary"
+            aria-pressed="false"
+          >
+            Reduce motion
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <section class="safety-bar" aria-label="Emergency disclaimer and direct call">
+        <div class="disclaimer-bar">
+          <span id="global-disclaimer">
+            This tool does not contact emergency services and is not medical advice.
+          </span>
+          <span class="calm-reassurance">Help comes first. We will organise the rest.</span>
+        </div>
+        <a
+          id="top-call-112"
+          class="call-banner"
+          href="tel:112"
+          aria-label="Call 112 or your local emergency number"
+        >
+          <svg class="icon icon-lg" aria-hidden="true"><use href="#icon-phone" /></svg>
+          <span id="top-call-label">Call 112 (or your local emergency number)</span>
+        </a>
+      </section>
+
+      <div id="offline-indicator" class="notice hidden" role="status" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#icon-alert" /></svg>
+        <span>You are offline — running local safety rules and cached first-aid guidance.</span>
+      </div>
+      <div id="sw-update-banner" class="notice notice-ok hidden" role="status" aria-live="polite">
+        <svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
+        <span>An updated version of TriageDesk is available.</span>
+        <button type="button" id="sw-reload-btn" class="btn btn-primary btn-sm">Reload</button>
+      </div>
+      <div id="mode-notice" class="notice hidden" role="status" aria-live="polite"></div>
+
+      <section class="landing-hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Emergency intake support
+          </p>
+          <h2 id="hero-title">Clear information.<br /><span>Calmer next steps.</span></h2>
+          <p class="hero-description">
+            When a situation feels overwhelming, TriageDesk helps you organise what you know into a
+            clear dispatch brief and practical safety checklist.
+          </p>
+          <a class="btn btn-primary hero-link" href="#intake-heading"
+            >Start an intake <span aria-hidden="true">↓</span></a
+          >
+          <p class="hero-note">For emergencies, call 112 or your local emergency number first.</p>
+        </div>
+        <div class="hero-aside" aria-label="How TriageDesk helps">
+          <div class="hero-step">
+            <span class="step-number step-blue">1</span>
+            <div>
+              <strong>Describe</strong>
+              <p>Share what happened in your own words.</p>
+            </div>
+          </div>
+          <div class="hero-step">
+            <span class="step-number step-red">2</span>
+            <div>
+              <strong>Review</strong>
+              <p>Safety rules help flag urgent information.</p>
+            </div>
+          </div>
+          <div class="hero-step">
+            <span class="step-number step-green">3</span>
+            <div>
+              <strong>Share</strong>
+              <p>Prepare a concise brief for responders.</p>
+            </div>
+          </div>
+          <p class="hero-aside-foot">No account required · Offline checks available</p>
+        </div>
+      </section>
+
+      <nav class="section-nav" aria-label="Page sections">
+        <a href="#quick-mode-heading">Quick check</a>
+        <a href="#intake-heading">Describe situation</a>
+        <a href="#results-section">Results &amp; handover</a>
+        <a href="#about-triagedesk">About TriageDesk</a>
+      </nav>
+
+      <div class="bridge-workspace">
+        <div class="bridge-input-col">
+          <section class="card card-rail-teal" aria-labelledby="quick-mode-heading">
+            <div class="section-head">
+              <div class="section-title-row">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
+                <div>
+                  <h2 id="quick-mode-heading">Guided quick check (no typing needed)</h2>
+                  <p class="subtitle">
+                    Pick a situation tile or answer 5 large-button questions offline.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                id="quick-mode-toggle-btn"
+                class="btn btn-primary"
+                aria-expanded="false"
+                aria-controls="quick-mode-panel"
+              >
+                Start quick check
+              </button>
+            </div>
+            <div id="qm-incident-tiles" class="tile-grid" aria-label="Visual incident picker"></div>
+            <div id="quick-mode-panel" class="quick-panel hidden">
+              <p id="qm-progress" class="subtitle"></p>
+              <h3 id="qm-prompt"></h3>
+              <div id="qm-options" class="quick-options"></div>
+              <div class="quick-footer">
+                <button type="button" id="qm-back-btn" class="btn btn-secondary">Back</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card card-rail-info" aria-labelledby="intake-heading">
+            <div class="section-head">
+              <div class="section-title-row">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info" /></svg>
+                <h2 id="intake-heading">Tell us what happened</h2>
+              </div>
+              <button type="button" id="consent-open-btn" class="btn btn-link">
+                Privacy &amp; mode
+              </button>
+            </div>
+
+            <div class="examples-row" aria-label="Try a fake sample scenario">
+              <span class="examples-label">Fake demo samples:</span>
+              <button type="button" class="btn btn-chip example-btn" data-example="unresponsive">
+                Not breathing
+              </button>
+              <button type="button" class="btn btn-chip example-btn" data-example="snakebite">
+                Snakebite
+              </button>
+              <button type="button" class="btn btn-chip example-btn" data-example="chest_pain">
+                Chest pain
+              </button>
+              <button type="button" class="btn btn-chip example-btn" data-example="medical_stack">
+                Medical history
+              </button>
+              <button type="button" class="btn btn-chip example-btn" data-example="minor">
+                Minor cut
+              </button>
+            </div>
+
+            <form id="intake-form" novalidate>
+              <div class="field-group">
+                <div class="section-head">
+                  <label for="message-input"
+                    >What is happening? (required unless using quick check)</label
+                  >
+                  <div id="voice-controls" class="voice-controls hidden">
+                    <button
+                      type="button"
+                      id="speak-btn"
+                      class="btn btn-secondary btn-sm"
+                      aria-pressed="false"
+                    >
+                      Speak
+                    </button>
+                  </div>
+                </div>
+                <textarea
+                  id="message-input"
+                  name="message"
+                  rows="4"
+                  maxlength="3000"
+                  aria-describedby="message-hint message-count voice-disclosure"
+                  placeholder="Example: Man collapsed near Metro Gate 2, not responding, breathing is shallow..."
+                ></textarea>
+                <div class="field-meta">
+                  <span id="message-hint">Any language, including Hinglish or Devanagari.</span>
+                  <span id="message-count" aria-live="off">0 / 3000</span>
+                </div>
+                <p id="voice-disclosure" class="field-hint">
+                  Voice note: when using Speak, some browsers send dictation audio to their speech
+                  service. TriageDesk never records or uploads audio.
+                </p>
+              </div>
+
+              <div class="field-group">
+                <label for="notes-input">Medical notes (optional)</label>
+                <textarea
+                  id="notes-input"
+                  name="medicalNotes"
+                  rows="2"
+                  maxlength="4000"
+                  aria-describedby="notes-hint notes-count"
+                  placeholder="Example: Takes blood pressure pills, allergic to penicillin, diabetic..."
+                ></textarea>
+                <div class="field-meta">
+                  <span id="notes-hint">Shown verbatim in the handover brief.</span>
+                  <span id="notes-count" aria-live="off">0 / 4000</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="photo-input"
+                  >Scene photos (optional, up to 2 — EXIF &amp; GPS stripped)</label
+                >
+                <input
+                  id="photo-input"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  multiple
+                />
+                <div id="photo-previews" class="photo-previews" aria-live="polite"></div>
+              </div>
+
+              <div class="field-group">
+                <div class="btn-row">
+                  <button type="button" id="add-location-btn" class="btn btn-secondary btn-sm">
+                    Add my approximate location
+                  </button>
+                </div>
+                <p id="location-helper-status" class="field-hint" aria-live="polite">
+                  Optional: adds browser coordinates and maps link to script/share only (never sent
+                  to server or Gemini).
+                </p>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="submit-btn" class="btn btn-primary">
+                  Create dispatch &amp; safety check
+                </button>
+                <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+              </div>
+            </form>
+
+            <div id="status-region" class="status-region" role="status" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <div class="bridge-output-col">
+          <section
+            id="bridge-ready-card"
+            class="card card-rail-verified"
+            aria-labelledby="bridge-ready-heading"
+          >
+            <div class="section-title-row">
+              <svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
+              <h2 id="bridge-ready-heading">Verified Action Bridge</h2>
+            </div>
+            <p class="field-hint">
+              TriageDesk connects messy human input on the left to dispatch-ready, verified actions
+              on the right — and works with no API key using deterministic safety rules.
+            </p>
+            <ol class="plain-list">
+              <li>
+                <span class="key-fact">Messy input:</span> panicked text, speech, photos, or
+                unstructured medical notes.
+              </li>
+              <li>
+                <span class="key-fact">Deterministic verification gate:</span> red-flag rules,
+                optional Gemini structured extraction, evidence-span check, and escalate-only
+                triage.
+              </li>
+              <li>
+                <span class="key-fact">Verified output:</span> dispatcher script, curated
+                NHS/WHO/Red Cross checklist, editable incident form, and handover brief.
+              </li>
+            </ol>
+          </section>
+
+          <section
+            id="pipeline-stepper-box"
+            class="card card-rail-info hidden"
+            aria-label="Check progress"
+          >
+            <ol id="pipeline-stepper-list" class="stepper-list"></ol>
+            <div id="results-skeleton" class="skeleton-card hidden" aria-hidden="true">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          </section>
+
+          <section id="results-section" class="results hidden" aria-labelledby="results-heading">
+            <nav class="jump-nav" aria-label="Jump to section">
+              <a class="jump-pill" href="#top-call-112">
+                <span class="dot dot-urgent" aria-hidden="true"></span><span>Call</span>
+              </a>
+              <a class="jump-pill" href="#form-section">
+                <span class="dot dot-info" aria-hidden="true"></span><span>Form</span>
+              </a>
+              <a class="jump-pill" href="#checklist-section">
+                <span class="dot dot-verified" aria-hidden="true"></span><span>Checklist</span>
+              </a>
+              <a class="jump-pill" href="#handover-section">
+                <span class="dot dot-teal" aria-hidden="true"></span><span>Handover</span>
+              </a>
+              <a class="jump-pill" href="#followup-section">
+                <span class="dot dot-urgent" aria-hidden="true"></span><span>Missing info</span>
+              </a>
+            </nav>
+
+            <div class="section-head">
+              <h2 id="results-heading" tabindex="-1">Verified Emergency Summary</h2>
+              <span class="badge-tag tag-info" id="elapsed-timer-badge" aria-live="off">
+                Time since you started: <span id="elapsed-timer-value" class="key-fact">0:00</span>
+              </span>
+            </div>
+
+            <div id="triage-banner" class="triage-banner"></div>
+            <div id="triage-meter" class="triage-meter" aria-label="Triage level meter"></div>
+            <div id="contradictions-box" class="alert-box hidden"></div>
+
+            <section
+              id="photo-confirm-box"
+              class="card card-rail-ai hidden"
+              aria-labelledby="photo-confirm-heading"
+            >
+              <div class="section-title-row">
+                <svg class="icon" aria-hidden="true"><use href="#icon-spark" /></svg>
+                <h3 id="photo-confirm-heading">AI-derived photo observations (confirm)</h3>
+              </div>
+              <div id="photo-confirm-list"></div>
+            </section>
+
+            <section
+              id="evidence-box-wrapper"
+              class="card card-rail-verified hidden"
+              aria-labelledby="evidence-heading"
+            >
+              <div class="section-title-row">
+                <svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
+                <h3 id="evidence-heading">What was understood from your message</h3>
+              </div>
+              <p id="evidence-message-box" class="evidence-box"></p>
+              <div class="evidence-legend">
+                <span class="ev-span ev-location">Location (solid)</span>
+                <span class="ev-span ev-symptoms">Symptoms (dashed)</span>
+                <span class="ev-span ev-people">People (dotted)</span>
+                <span class="ev-span ev-medicines">Notes (double)</span>
+                <span class="ev-span ev-hazards">Hazards (wavy)</span>
+              </div>
+            </section>
+
+            <section class="card card-rail-urgent" aria-labelledby="reassess-heading">
+              <div class="section-title-row">
+                <svg class="icon" aria-hidden="true"><use href="#icon-alert" /></svg>
+                <h3 id="reassess-heading">Things changed? Reassess immediately</h3>
+              </div>
+              <div class="btn-row">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm reassess-preset-btn"
+                  data-preset="unresponsive"
+                >
+                  Now unresponsive
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm reassess-preset-btn"
+                  data-preset="not_breathing"
+                >
+                  Stopped breathing
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm reassess-preset-btn"
+                  data-preset="heavy_bleeding"
+                >
+                  Heavy bleeding started
+                </button>
+              </div>
+              <div class="reassess-custom">
+                <label class="sr-only" for="reassess-note-input">Update note</label>
+                <input
+                  id="reassess-note-input"
+                  type="text"
+                  maxlength="300"
+                  placeholder="Other change (e.g., woke up, moved indoors)"
+                />
+                <button type="button" id="reassess-submit-btn" class="btn btn-primary btn-sm">
+                  Update status
+                </button>
+              </div>
+            </section>
+
+            <div class="grid-two">
+              <section class="card card-rail-teal" aria-labelledby="script-heading">
+                <div class="section-head">
+                  <div class="section-title-row">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-clipboard" /></svg>
+                    <h3 id="script-heading">Read this to the dispatcher</h3>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" id="read-aloud-btn" class="btn btn-secondary btn-sm">
+                      Read aloud
+                    </button>
+                    <button type="button" id="copy-script-btn" class="btn btn-secondary btn-sm">
+                      Copy script
+                    </button>
+                  </div>
+                </div>
+                <ul id="dispatcher-script-list" class="provenance-list"></ul>
+              </section>
+
+              <section
+                id="followup-section"
+                class="card card-rail-urgent"
+                aria-labelledby="followup-heading"
+              >
+                <div class="section-title-row">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-alert" /></svg>
+                  <h3 id="followup-heading">Quick follow-up questions</h3>
+                </div>
+                <ul id="followup-list" class="plain-list missing-highlight"></ul>
+                <div id="not-found-box" class="sub-box hidden">
+                  <h4>Not found in your message (excluded)</h4>
+                  <ul id="not-found-list" class="plain-list"></ul>
+                </div>
+              </section>
+            </div>
+
+            <div class="grid-two">
+              <section
+                id="checklist-section"
+                class="card card-rail-verified"
+                aria-labelledby="checklist-heading"
+              >
+                <div class="section-head">
+                  <div class="section-title-row">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg>
+                    <h3 id="checklist-heading">While you wait — Do</h3>
+                  </div>
+                  <div class="btn-row">
+                    <span id="checklist-progress" class="badge-tag tag-verified">0 of 0 done</span>
+                    <button
+                      type="button"
+                      id="checklist-focus-btn"
+                      class="btn btn-secondary btn-sm"
+                      aria-pressed="false"
+                    >
+                      Focus mode
+                    </button>
+                  </div>
+                </div>
+                <ol id="checklist-items" class="checklist-interactive"></ol>
+                <div id="checklist-focus-nav" class="btn-row hidden">
+                  <button type="button" id="checklist-prev-btn" class="btn btn-secondary btn-sm">
+                    Back step
+                  </button>
+                  <button type="button" id="checklist-next-btn" class="btn btn-primary btn-sm">
+                    Next step
+                  </button>
+                </div>
+
+                <div
+                  id="cpr-helper-box"
+                  class="cpr-box hidden"
+                  aria-labelledby="cpr-helper-heading"
+                >
+                  <div class="section-head">
+                    <h4 id="cpr-helper-heading">Hands-only CPR rhythm helper</h4>
+                    <button
+                      type="button"
+                      id="cpr-start-btn"
+                      class="btn btn-primary btn-sm"
+                      aria-pressed="false"
+                    >
+                      Start rhythm helper
+                    </button>
+                  </div>
+                  <p id="cpr-meta-text" class="field-hint"></p>
+                  <div class="section-head">
+                    <div id="cpr-beat-ring" class="cpr-beat-ring" aria-live="off">0</div>
+                    <div>
+                      <label class="checkbox-label" for="cpr-sound-chk">
+                        <input id="cpr-sound-chk" type="checkbox" /> Sound cue (off by default)
+                      </label>
+                      <label class="checkbox-label" for="cpr-vibrate-chk">
+                        <input id="cpr-vibrate-chk" type="checkbox" /> Vibration cue (where
+                        supported)
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section
+                id="donot-section"
+                class="card card-rail-urgent"
+                aria-labelledby="donot-heading"
+              >
+                <div class="section-title-row">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-alert" /></svg>
+                  <h3 id="donot-heading">Do NOT do</h3>
+                </div>
+                <ul id="donot-items" class="step-list"></ul>
+              </section>
+            </div>
+
+            <section id="share-section" class="card card-rail-teal" aria-labelledby="share-heading">
+              <div class="section-title-row">
+                <svg class="icon" aria-hidden="true"><use href="#icon-clipboard" /></svg>
+                <h3 id="share-heading">Share summary (SMS / WhatsApp)</h3>
+              </div>
+              <div class="field-group">
+                <label class="checkbox-label" for="share-include-notes">
+                  <input id="share-include-notes" type="checkbox" />
+                  Include medical notes in shared text (photos are never shared)
+                </label>
+              </div>
+              <div class="btn-row">
+                <a
+                  id="share-wa-link"
+                  class="btn btn-secondary"
+                  href="https://wa.me/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Share via WhatsApp
+                </a>
+                <a id="share-sms-link" class="btn btn-secondary" href="sms:">Share via SMS</a>
+              </div>
+            </section>
+
+            <section class="card card-rail-info" aria-labelledby="why-heading">
+              <div class="section-title-row">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info" /></svg>
+                <h3 id="why-heading">Why this result</h3>
+              </div>
+              <div id="why-panel"></div>
+            </section>
+
+            <section id="form-section" class="card card-rail-info" aria-labelledby="form-heading">
+              <div class="section-head">
+                <div class="section-title-row">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-info" /></svg>
+                  <h3 id="form-heading">Dispatch-ready incident form (editable)</h3>
+                </div>
+                <button type="button" id="recheck-btn" class="btn btn-primary btn-sm">
+                  Re-check (local, no AI)
+                </button>
+              </div>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="edit-incident-type">Incident type</label>
+                  <select id="edit-incident-type"></select>
+                </div>
+                <div class="field-group">
+                  <label for="edit-location">Location</label>
+                  <input id="edit-location" type="text" maxlength="160" />
+                </div>
+                <div class="field-group">
+                  <label for="edit-people">People affected</label>
+                  <input id="edit-people" type="text" maxlength="40" />
+                </div>
+                <div class="field-group">
+                  <label for="edit-conscious">Awake / conscious</label>
+                  <select id="edit-conscious">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="unknown">Not sure / unknown</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="edit-breathing">Breathing normally</label>
+                  <select id="edit-breathing">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="unknown">Not sure / unknown</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="edit-bleeding">Bleeding</label>
+                  <select id="edit-bleeding">
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="unknown">Not sure / unknown</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section
+              id="handover-section"
+              class="card card-rail-teal print-handover"
+              aria-labelledby="handover-heading"
+            >
+              <div class="section-head">
+                <div class="section-title-row">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-clipboard" /></svg>
+                  <h3 id="handover-heading">One-page paramedic handover brief</h3>
+                </div>
+                <div class="btn-row">
+                  <button type="button" id="copy-handover-btn" class="btn btn-secondary btn-sm">
+                    Copy handover
+                  </button>
+                  <button type="button" id="print-handover-btn" class="btn btn-secondary btn-sm">
+                    Print handover
+                  </button>
+                </div>
+              </div>
+              <ul id="handover-list" class="provenance-list"></ul>
+            </section>
+          </section>
+        </div>
+      </div>
+      <section class="seo-content" aria-labelledby="about-triagedesk">
+        <h2 id="about-triagedesk">A simple emergency intake and handover tool</h2>
+        <p>
+          TriageDesk helps bystanders organise emergency details for a dispatcher or responder. Add
+          a short description, optional medical notes, or scene photos; the app can prepare a
+          structured summary, safety checklist, and handover brief. Guided questions and local
+          safety rules are available when you cannot type or are offline.
+        </p>
+        <p>
+          TriageDesk does not contact emergency services, diagnose conditions, or replace
+          professional instructions. Call your local emergency number and follow the dispatcher’s
+          guidance.
+        </p>
+      </section>
+    </main>
+
+    <div id="toast-region" class="toast-region hidden" role="status" aria-live="polite"></div>
+
+    <nav class="mobile-action-bar" aria-label="Quick emergency actions">
+      <a id="sticky-call-112" class="btn btn-primary" href="tel:112">Call 112</a>
+      <button type="button" id="sticky-copy-btn" class="btn btn-secondary">Copy script</button>
+      <a id="sticky-share-btn" class="btn btn-secondary" href="#share-section">Share</a>
+    </nav>
+
+    <footer class="site-footer container">
+      <p>
+        TriageDesk — Zero tracking, nothing stored. Guidance data marked for clinical review; always
+        follow local emergency dispatchers.
+      </p>
+      <div class="btn-row">
+        <a class="source-link" href="#top-call-112">Back to Call 112</a>
+        <button type="button" id="footer-privacy-btn" class="btn btn-link">
+          Privacy &amp; data mode
+        </button>
+      </div>
+    </footer>
+
+    <dialog id="consent-dialog" aria-labelledby="consent-title">
+      <div class="dialog-body">
+        <h2 id="consent-title" class="dialog-title">Before you start</h2>
+        <p>
+          To structure messy notes, TriageDesk can send your text, medical notes, and optional
+          photos to the Gemini API over HTTPS. <span class="key-fact">Nothing is stored</span> on
+          our servers.
+        </p>
+        <p>
+          <span class="key-fact"
+            >This tool is not an emergency service and does not replace calling 112.</span
+          >
+          Demo notice: do not enter real personal health information unless you are experiencing a
+          real emergency.
+        </p>
+        <div class="dialog-actions">
+          <button type="button" id="consent-accept-btn" class="btn btn-primary">
+            Continue with AI + safety rules
+          </button>
+          <button type="button" id="consent-offline-btn" class="btn btn-secondary">
+            Use offline checks only
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
